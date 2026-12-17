@@ -69,7 +69,7 @@
   (init!)
   (let [s (cstr! src) prog (jolt.ffi/alloc 8)
         _1 ((:rtc-create @syms) prog s (cstr! name) 0 (jolt.ffi/alloc 8) (jolt.ffi/alloc 8))
-        _2 ((:rtc-compile @syms) prog 1)
+        _2 ((:rtc-compile @syms) prog 0 (jolt.ffi/alloc 8))
         cn (jolt.ffi/alloc 8) _3 ((:rtc-codesize @syms) prog cn)
         cbytes (jolt.ffi/read cn :size_t 0) cp (jolt.ffi/alloc cbytes) _4 ((:rtc-code @syms) prog cp)
         img (jolt.ffi/alloc 8) _5 (jolt.ffi/write img :pointer cp 0)
