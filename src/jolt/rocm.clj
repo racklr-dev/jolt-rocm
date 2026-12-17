@@ -68,7 +68,7 @@
 (defn- compile-kernel! [name src]
   (init!)
   (let [s (cstr! src) prog (jolt.ffi/alloc 8)
-        _1 ((:rtc-create @syms) prog s name 0 0 0)
+        _1 ((:rtc-create @syms) prog s name 0 jolt.ffi/null jolt.ffi/null)
         _2 ((:rtc-compile @syms) prog 1)
         cn (jolt.ffi/alloc 8) _3 ((:rtc-codesize @syms) prog cn)
         cbytes (jolt.ffi/read cn :size_t 0) cp (jolt.ffi/alloc cbytes) _4 ((:rtc-code @syms) prog cp)
