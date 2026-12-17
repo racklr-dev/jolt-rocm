@@ -77,8 +77,9 @@
         mod (jolt.ffi/alloc 8) _6 ((:mod-load @syms) mod img)
         f (jolt.ffi/alloc 8)]
     ((:mod-func @syms) f mod (cstr! name))
-    (swap! modules assoc name f)
-    f))
+    (let [fval (jolt.ffi/read f :pointer 0)]
+      (swap! modules assoc name fval)
+      fval)))
 
 (defn kernel! [name src]
   (or (get @modules name) (compile-kernel! name src)))
