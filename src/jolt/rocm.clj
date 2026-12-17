@@ -28,7 +28,7 @@
      (when-not (and @lib-hip @lib-rtc @lib-blas)
        (throw (ex-info "jolt.rocm: missing ROCm libs" {:dir dir})))
      (reset! syms
-             {:malloc (sym-fn @lib-hip "hipMalloc" [:pointer] :int)
+             {:malloc (sym-fn @lib-hip "hipMalloc" [:pointer :size_t] :int)
               :free (sym-fn @lib-hip "hipFree" [:pointer] :int)
               :htod (sym-fn @lib-hip "hipMemcpyHtoD" [:pointer :pointer :size_t] :int)
               :dtoh (sym-fn @lib-hip "hipMemcpyDtoH" [:pointer :pointer :size_t] :int)
@@ -53,8 +53,8 @@
 (defn alloc! [nbytes]
   (init!)
   (let [p (jolt.ffi/alloc 8)]
-    ((:malloc @syms) p)
-    @p))
+    ((:malloc @syms) p nbytes)
+    (jolt.ffi/read p :pointer)))
 
 (defn free! [p] ((:free @syms) p))
 
