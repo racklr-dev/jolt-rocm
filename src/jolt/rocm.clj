@@ -33,7 +33,7 @@
               :htod (sym-fn @lib-hip "hipMemcpyHtoD" [:pointer :pointer :size_t] :int)
               :dtoh (sym-fn @lib-hip "hipMemcpyDtoH" [:pointer :pointer :size_t] :int)
               :memset (sym-fn @lib-hip "hipMemset" [:pointer :int :size_t] :int)
-              :rtc-create (sym-fn @lib-rtc "hiprtcCreateProgram" [:pointer :pointer :pointer :pointer :pointer :int] :int)
+              :rtc-create (sym-fn @lib-rtc "hiprtcCreateProgram" [:pointer :pointer :pointer :int :pointer :pointer] :int)
               :rtc-compile (sym-fn @lib-rtc "hiprtcCompileProgram" [:pointer :int] :int)
               :rtc-codesize (sym-fn @lib-rtc "hiprtcGetCodeSize" [:pointer :pointer] :int)
               :rtc-code (sym-fn @lib-rtc "hiprtcGetCode" [:pointer :pointer] :int)
